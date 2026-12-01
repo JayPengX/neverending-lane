@@ -1,0 +1,60 @@
+# ---- world saves are not code ----
+data/
+saves/
+*.sqlite
+*.sqlite3
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# ---- secrets & real config ----
+.env
+.env.*
+!.env.example
+config.yaml
+config.local.yaml
+*.pem
+*.key
+
+# ---- model / voice weights ----
+models/
+*.onnx
+*.gguf
+*.safetensors
+*.pt
+*.pth
+*.ckpt
+voices*.bin
+
+# ---- generated audio / logs ----
+*.ogg
+*.opus
+*.wav
+*.mp3
+!assets/**/*.ogg
+logs/
+*.log
+
+# ---- python ----
+.venv/
+.venv-*/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
+
+# ---- web ----
+node_modules/
+web/dist/
+engine/static/player/
+
+# ---- editors / OS ----
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store

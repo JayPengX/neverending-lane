@@ -1,0 +1,202 @@
+﻿=== Lantern Bay — text episode, 10 scenes, dialogue in zh-TW ===
+
+--- Scene 1 [B-plot · The Harbor's Ghosts · setup] Sat 01 Mar 2031 12:45 @ Night Market (70s)
+  海斯愛蓮 (neutral) *calmly walking towards Grandma Lin, holding a folder*: 林阿嬤，我剛收到通知，開發商願意給您三倍的價格，您要考慮一下。
+  林阿嬤 (shocked) *steps forward, her voice rising slightly*: 三倍？我這塊地是用老東家的債換來的，你怎敢說這些話？
+  海斯愛蓮 (angry) *crosses arms, eyes steady*: 林阿嬤，我並不是來討債的，我是來幫您把這塊地變成更好的地方。
+  林阿嬤 (sad) *looks away, a flicker of pain*: 你說得輕巧，可這塊地的每塊磚，都是我丈夫用血汗換來的。
+  海斯愛蓮 (loving) *moves closer, voice softer*: 我明白，林阿嬤，但這場遊戲已經改變了，我不想讓您再傷心。
+  林阿嬤 (worried) *folds her arms, eyes piercing*: 你若真為我著想，就該告訴我，這開發商到底有什麼目的。
+  海斯愛蓮 (neutral) *pauses, glances at her watch*: 我只知道，他們願意給您三倍的價錢，只因這塊地對他們來說，價值不菲。
+  林阿嬤 (angry) *steps back, a hint of defiance*: 那麼，你以為我會把這塊地給你？我這輩子最討厭的就是被人操縱。
+  海斯愛蓮 (sad) *looks down, a silent moment*: 我從來沒有想過要操縱你，林阿嬤，我只是想讓這座鎮子變得更好。
+  林阿嬤 (shocked) *pauses, her eyes locked on Eleanor's*: 你說得對，我這輩子最討厭的就是被人操縱，可我也不願讓這塊地落入外人之手。
+  海斯愛蓮 (loving) *extends a hand, waiting for a response*: 那我們就這樣說定了，我會幫您守住這塊地，直到您找到真正值得託付的人。
+  林阿嬤 (neutral) *looks away, a long pause*: 我會考慮，但你得知道，這塊地對我來說，不只是錢，而是我這輩子的信念。
+  ( a long silence, the tension in the air thickens)
+  >> Grandma Lin and Eleanor meet in the night market to discuss the redevelopment deal. Eleanor offers a high price for the bakery's land, but Grandma Lin is hesitant, suspecting there's more to the deal. Their conversation reveals a deeper tension rooted in history and unresolved debts.
+  >> changes: relationship:ahma->eleanor, thread_opened:ahma->eleanor, thread_opened:eleanor->ahma, thread_opened:ahma->victor
+
+--- Scene 2 [A-plot · The Unraveling of the Hayes Legacy · setup] Sun 02 Mar 2031 11:45 @ Bayside Clinic (72s)
+  林美 (worried) *Mei flips through a stack of papers, her brow furrowed.*: 我真不知道該從哪裡開始說起…
+  海斯立歐 (sad) *Leo stands by the door, looking up at Mei with wide eyes.*: 可是…媽媽，我今天在學校學了關於燈籠節的知識，你說要和我一起做燈籠…
+  林美 (shocked) *Mei forces a smile, her hands trembling slightly.*: 我會的，我會的，只是…現在不是時候。
+  海斯立歐 (angry) *Leo crosses his arms, his voice rising slightly.*: 可是我覺得你對我說的話，總是有點…藏起來的感覺。
+  林美 (sad) *Mei looks away, her voice softening.*: 我只想讓你過得快樂，立歐。
+  海斯立歐 (worried) *Leo steps closer, his eyes searching hers.*: 那…你為什麼總是在看那封信？
+  林美 (shocked) *Mei turns away quickly, her face pale.*: 那不是你該問的事。
+  海斯立歐 (angry) *Leo's voice cracks, and he turns and walks away.*: 可是我有權知道！我是你兒子！
+  林美 (sad) *Mei watches him go, her hands clutching the envelope tightly*: 我只能保護你，立歐。
+  海斯立歐 (angry) *Leo stops at the door, turning back one last time*: 你到底在保護誰？
+  林美 (shocked) *Mei's voice breaks, and she turns to the envelope again*: 我…我不知道，立歐。
+  海斯立歐 (angry) *Leo exits, his voice echoing down the hallway*: 那就讓我知道！
+  林美 (sad) *Mei sits down, the envelope now in her hands*: 我只能再保護他一次…
+  林美 (worried) *Mei stares at the envelope, her mind racing*: 我必須做出選擇…
+  >> In the quiet of the clinic, Mei Lin receives an anonymous letter that hints at the truth about Leo's origins. Leo, curious and questioning, confronts her about it, revealing the tension in their relationship and the weight of the secret she carries.
+  >> changes: thread_opened:mei->leo, mood:mei->leo, relationship:mei->leo, mood:leo->mei, relationship:leo->mei
+
+--- Scene 3 [B-plot · The Harbor's Ghosts · complication] Sun 02 Mar 2031 15:15 @ Lin's Bakery (51s)
+  林阿嬤 (worried) *林阿嬤坐在麵包坊門口的木椅上，手裡握著一塊麵包，目光嚴肅地望向來者。*: 愛蓮，你這價錢倒是不小，但你心裡有數，不是嗎？
+  海斯愛蓮 (neutral): 林阿嬤，這筆錢是為了讓這塊地重新煥發光輝，不是嗎？
+  林阿嬤 (sad) *林阿嬤低頭看著手中的麵包，臉色微沉。*: 你心裡有數，我卻不曉得。這塊地，我已經欠了 海斯 家好幾十年。
+  海斯愛蓮 (shocked) *海斯愛蓮微微挑眉，語氣中帶著一絲不易察覺的冷意。*: 欠？你是不是忘了，這塊地原本就是 海斯 家的？
+  林阿嬤 (angry) *林阿嬤站起身，臉色鐵青，語氣中充滿了憤怒。*: 我沒忘！我夫家欠了 海斯 家的錢，這塊地本就是我們的，不是他們的！
+  海斯愛蓮 (neutral) *海斯愛蓮緩緩坐下，語氣平靜，卻暗藏鋒芒。*: 林阿嬤，你我都是這鎮上的人，這筆債，該當還，不是嗎？
+  林阿嬤 (loving) *林阿嬤輕聲說，眼中閃過一絲憂傷。*: 這筆債，不是為了還錢，而是為了讓這塊地真正屬於我們的子孫。
+  海斯愛蓮 (shocked) *海斯愛蓮語氣中帶著一絲質問。*: 所以你寧願讓這塊地落入他人之手，也不願還這筆債？
+  林阿嬤 (sad) *林阿嬤低頭，聲音輕柔卻堅定。*: 我寧願讓這塊地消失，也不願讓它落入 海斯 家的手中。
+  海斯愛蓮 (angry) *海斯愛蓮站起身，語氣中帶著一絲怒意。*: 你以為這筆債是你的問題？這筆債，是你丈夫留下的，也是 海斯 家的選擇。
+  林阿嬤 (worried) *林阿嬤語氣中帶著一絲苦澀。*: 我知道，但我不能讓這筆債成為我們的枷鎖。
+  海斯愛蓮 (neutral) *海斯愛蓮靜靜地看著林阿嬤，目光如冰。*: 那我們就談談，這筆債，是還，還是不還？
+  林阿嬤 (sad) *林阿嬤轉身，走向麵包坊的門，語氣中帶著一絲無奈。*: 我只能說，這塊地，不屬於 海斯 家。
+  海斯愛蓮 (shocked) *海斯愛蓮站在原地，目光追隨著林阿嬤的背影。*: 林阿嬤，你真的準備好了嗎？
+  林阿嬤 (neutral) *林阿嬤站在門口，語氣堅定。*: 我已經準備好了。
+  >> 在夜市的對話中，林阿嬤與海斯愛蓮討論了這塊地的重新開發，揭示了這筆債務的真相。林阿嬤堅決不願讓這塊地落入 Hayes 家的手中，而海斯愛蓮則試圖說服她這筆債必須償還。雙方的對話加深了彼此的誤解與競爭，使這場開發的爭議更加複雜。林阿嬤的堅持與海斯愛蓮的壓力，為後續的劇情發展埋下伏筆。
+  >> changes: relationship:ahma->eleanor, thread_opened:ahma->eleanor, thread_opened:ahma->eleanor
+
+--- Scene 4 [A-plot · The Unraveling of the Hayes Legacy · setup] Sun 02 Mar 2031 19:02 @ Night Market (77s)
+  林美 (angry) *Mei Lin clutches the letter tightly, her eyes scanning the人群*: 這封信...我不能讓任何人看到。
+  海斯湯姆 (worried) *Tom walks up, his expression tense as he takes the letter*: 你怎麼會收到這樣的信？是誰寄給你的？
+  海斯雷 (shocked) *Ray approaches, his voice low and intense*: 等等，這不是我寫的。但這件事...我一直在想。
+  林美 (sad) *Mei turns away, her hands trembling slightly*: 我已經告訴過你，我不能說。
+  海斯湯姆 (loving) *Tom steps closer, his voice steady but firm*: 我會處理這件事。但你得告訴我真相。
+  海斯雷 (angry) *Ray crosses his arms, his eyes blazing*: 我有權知道我的兒子。這不是你一個人的秘密。
+  林美 (shocked) *Mei’s voice cracks, her eyes meeting Ray’s*: 你有權知道？你有權知道他不是你的兒子。
+  ( A long silence falls, the noise of the night market fading)
+  海斯湯姆 (worried) *Tom takes a deep breath, trying to calm the tension*: 我們得坐下來，把這件事說清楚。
+  海斯雷 (sad) *Ray looks down, his shoulders slumping slightly*: 我只想知道，他是不是真的我的兒子。
+  林美 (angry) *Mei’s voice is sharp, her resolve firm*: 他不是。他不是你的兒子。
+  海斯湯姆 (loving) *Tom steps between them, his tone calm but resolute*: 那我會保護他，就像他應該有的父親一樣。
+  海斯雷 (shocked) *Ray’s eyes are filled with hurt and confusion*: 你打算怎麼做？
+  ( The night market buzzes again, but the tension lingers in空氣)
+  >> In the heart of the night market, Mei Lin confronts Ray Hayes about an anonymous letter hinting at the truth about Leo's origins. The tension between them rises as they struggle with the weight of the secret, and Tom Hayes steps in to mediate, vowing to protect Leo as he would his own son.
+  >> changes: relationship:mei->ray, mood:ray->mei, thread_opened:mei->ray
+
+--- Scene 5 [C-plot · The Festival Fiasco · setup] Sun 02 Mar 2031 22:58 @ Moonlight Beach (64s)
+  陳安娜 (embarrassed) *指著一堆散亂的布條和木箱*: Honestly? 這就是你說的準備工作？我連個燈籠都沒看到！
+  黃恩典 (neutral): 我只是在確保一切符合安全規定，安娜。如果燈籠掉下來，你會很難收場。
+  陳安娜 (angry) *叉腰*: 安全？你說安全，那我來問問，誰來確保這個節日能出現在旅遊雜誌上？
+  黃恩典 (worried) *輕輕搖頭*: 我只是希望這個節日能讓大家安全地享受，而不是讓你成為頭條新聞。
+  陳安娜 (smug) *拍手*: 哎呀，我可不想被報導，我只想讓這節日成為全鎮的焦點！
+  黃恩典 (neutral) *輕輕笑*: 那你最好先確保燈籠能掛上去，而不是讓它掉下來。
+  陳安娜 (sad) *低頭*: 你知道嗎，我一直在想，如果這節日能成功，或許能讓我離他更近一點。
+  黃恩典 (shocked) *驚訝地看著她*: 你說的是誰？
+  陳安娜 (angry) *轉身走向一旁*: 你別問太多了，我只是在想，如果這節日能成為頭條，他可能也會來。
+  黃恩典 (worried) *輕輕嘆氣*: 我只是擔心，你太過分心了。
+  陳安娜 (loving) *微笑*: 你知道嗎，如果這節日真的成功了，我會記得你說的每一句話。
+  黃恩典 (neutral): 我只是希望這一切都能平安進行。
+  陳安娜 (happy) *拍手*: 當然會平安，這可是我精心策劃的節日！
+  黃恩典 (neutral) *輕輕搖頭*: 我只是希望你不要太過分自信。
+  陳安娜 (smug) *轉身離開*: 你放心，我的節日會讓大家都記住的。
+  >> 安娜和格蕾絲在月光沙灘上討論燈籠節的準備工作，安娜希望節日能成為頭條，而格蕾絲則擔心安全問題。在對話中，安娜透露了她對Tom的感情，這為後續情節埋下伏筆。
+  >> changes: thread_opened:ana->grace, secret_learned:grace->ana, mood:grace->ana, mood:ana->grace
+
+  (scene rejected: shot 11: speaker 'tom' is not in the cast ['leo', 'mei']; shot 13: speaker 'tom' is not in the cast ['leo', 'mei']; shot 15: speaker 'tom' is not in the cast ['leo', 'mei']; this scene repeats the previous scene of the storyline; move the story forward to the new beat)
+
+--- Scene 6 [A-plot · The Unraveling of the Hayes Legacy · complication] Mon 03 Mar 2031 21:09 @ The Rusty Anchor (71s)
+  林美 (angry) *crosses arms, staring at Ray*: 你到底還要不要面對這個事實？
+  海斯雷 (shocked) *steps forward, voice low*: 我有什麼要面對的？
+  林美 (sad) *looks away, jaw tight*: 那封信不是隨便寫的。你早該知道的。
+  海斯雷 (worried) *hands up, voice trembling slightly*: 我什麼都不知道，林美。真的。
+  林美 (angry) *eyes narrow, voice rising*: 你說什麼都不知道？那封信是誰寫的？
+  海斯雷 (sad) *turns away, shoulders hunched*: 我不知道。但我保證，我不是那個孩子的父親。
+  林美 (shocked) *steps closer, voice trembling*: 你說的不是真的。
+  海斯雷 (angry) *grips the bar counter*: 我不在乎你是不是相信我，林美。我只想保護他。
+  林美 (worried) *moves closer, voice softer*: 保護他？還是保護你自己？
+  海斯雷 (sad) *looks at the floor, voice barely audible*: 我只知道，我不能讓任何人傷害他。
+  林美 (angry) *turns to leave, hand on the door*: 那就別讓這件事再遮遮掩掩下去。
+  海斯雷 (loving) *calls after her, voice breaking*: 林美，我求你…給我一個機會。
+  >> In the Rusty Anchor bar, Mei Lin confronts Ray Hayes with an anonymous letter that hints at the truth about Leo's origins. The confrontation reveals the weight of the secret, as Ray insists he is not the child's father, but Mei is determined to uncover the truth.
+  >> changes: relationship:mei->ray, thread_opened:mei->ray, mood:mei->ray
+
+--- Scene 7 [B-plot · The Harbor's Ghosts · complication] Tue 04 Mar 2031 11:06 @ Lin's Bakery (108s)
+  林阿嬤 (angry) *Grandma Lin slams a hand on the wooden table, her face red.*: 這塊地是我們家的，不是 海斯 家的！
+  海斯愛蓮 (crying): 林阿嬤，這筆債務必須償還，這是法律的事。
+  林阿嬤 (sad) *She looks away, her voice trembling.*: 我丈夫的債，不應該讓我們家的子孫來償還。
+  海斯愛蓮 (worried) *Eleanor leans forward, her voice low.*: 這不是債務，這是一場賠償，也是我們對這塊地的責任。
+  林阿嬤 (shocked) *Grandma Lin's eyes narrow, her tone sharp.*: 你說什麼？這塊地不是你的，你是誰？
+  海斯愛蓮 (neutral) *Eleanor adjusts her glasses, her expression cold.*: 我是這座城市的市長，我有權決定這塊地的未來。
+  林阿嬤 (angry) *Grandma Lin stands abruptly, her voice rising.*: 你以為你可以控制一切？你忘了你丈夫的罪行！
+  海斯愛蓮 (sad) *Eleanor's gaze is steady, but her hands tremble slightly.*: 我從來沒有忘記，林阿嬤。只是，有些事必須被解決。
+  林阿嬤 (worried) *She steps closer, her voice softer now.*: 如果你真的想解決，就讓這塊地歸還給我們。
+  海斯愛蓮 (neutral) *Eleanor turns to leave, her back to Grandma Lin.*: 這不是你能決定的，林阿嬤。這場比賽已經開始。
+  林阿嬤 (angry) *Grandma Lin's voice echoes through the night market.*: 那我就讓你看看，這場比賽誰能勝出！
+  海斯愛蓮 (neutral) *Eleanor walks away, leaving the air heavy with tension.*: 記住，林阿嬤，這座城市的未來，不是你我能獨斷的。
+  林阿嬤 (sad) *Grandma Lin stands alone, her voice low and determined.*: 這場比賽，我會贏。
+  海斯愛蓮 (crying) *Eleanor turns her back, her voice barely audible.*: 我只希望這場比賽不會讓任何人傷害。
+  >> In the bustling night market, Grandma Lin confronts Eleanor Hayes over the development of the land, revealing the unresolved debt from her late husband. Their confrontation deepens the rivalry, setting the stage for a fierce battle over the town's future.
+  >> changes: relationship:ahma->eleanor, thread_opened:ahma->eleanor
+
+  (scene rejected: shot 2: speaker 'ray' is not in the cast ['mei', 'tom']; shot 4: speaker 'ray' is not in the cast ['mei', 'tom']; shot 6: speaker 'ray' is not in the cast ['mei', 'tom']; shot 8: speaker 'ray' is not in the cast ['mei', 'tom']; shot 11: speaker 'ray' is not in the cast ['mei', 'tom'])
+
+--- Scene 8 [C-plot · The Festival Fiasco · complication] Wed 05 Mar 2031 08:45 @ Lin's Bakery (45s)
+    (complication: An unexpected visitor from out of town asks for one of the cast by name.)
+  陳安娜 (happy) *points at the shore where kids are setting up lanterns*: 真的好漂亮，對吧？你看到那群孩子在準備燈籠了嗎？
+  黃恩典 (worried) *looks at the crowd with concern*: 我們得確保每個人的安全，不然這節日會變成災難。
+  陳安娜 (smug): 放心吧，我已經讓攝影師來拍攝了，這會讓我們的咖啡廳成為頭條。
+  黃恩典 (neutral): 攝影師？你確定他們會來嗎？
+  陳安娜 (loving): 當然會，我跟Tom說過了，他說他會幫忙。
+  黃恩典 (shocked): 湯姆？你跟Tom說了什麼？
+  陳安娜 (embarrassed): 我只是...跟他說我想請他幫忙準備燈籠節。
+  黃恩典 (sad): 我明白了。我只是...不太確定他會怎麼想。
+  陳安娜 (angry): 他會明白的！我已經喜歡他很久了，這不是問題。
+  黃恩典 (worried): 你確定嗎？這會影響你和Mei的關係。
+  陳安娜 (sad): 我...我已經想過了，我不會讓這件事影響我們的友情。
+  黃恩典 (neutral): 很好。但你得小心，別讓事情變得太複雜。
+  陳安娜 (neutral): 我會的。不過，我剛剛看到一個陌生人從海斯鎮來了。
+  黃恩典 (shocked): 誰？
+  陳安娜 (worried): 他說他認識Tom，而且他知道我跟他說過那些話。
+  黃恩典 (angry): 這不是好事。你最好現在就去見他，弄清楚他來這裡是為了什麼。
+  陳安娜 (neutral): 我會的。但這節日準備得差不多了，我得確保一切安好。
+  黃恩典 (worried): 我希望你會小心，安娜。這件事可能不簡單。
+  >> 安娜和格蕾絲在月光沙灘討論燈籠節的準備工作，安娜希望節日能成為頭條，而格蕾絲則擔心安全問題。在對話中，安娜透露了她對Tom的感情，這為後續情節埋下伏筆。就在這時，一個陌生人從海斯鎮來了，並提及Tom，這讓安娜感到驚訝與擔憂。格蕾絲提醒安娜要小心，這件事可能不簡單。安娜決定去見這位陌生人，弄清楚他來這裡是為了什麼，但這會影響她和Tom的關係，以及燈籠節的準備。
+  >> changes: thread_opened:ana->grace, thread_opened:ana->grace
+
+--- Scene 9 [A-plot · The Unraveling of the Hayes Legacy · complication] Wed 05 Mar 2031 13:05 @ Lin's Bakery (39s)
+  林美 (angry) *mei holds the folded letter tightly, her face tense as she p*: 這封信，我不能讓任何人看到。但這不是我寫的。
+  海斯湯姆 (worried) *tom approaches, his hands gentle, his eyes scanning the room*: 我會處理這件事。你別自己扛著，美。
+  林美 (sad) *mei turns away, her voice low, her shoulders tight*: 你已經夠忙了，湯姆。這不是你該管的事。
+  海斯湯姆 (loving) *tom reaches out, but mei steps back, her expression hard*: 但這是我們的孩子。我們都該知道真相。
+  林美 (shocked) *mei's voice cracks slightly, her eyes searching tom's face*: 你不知道。這不是你想象的那種真相。
+  海斯湯姆 (angry) *tom's voice rises, but he steps back, as if afraid to p*: 我有權知道。我是他父親。
+  林美 (sad) *mei turns away, walking toward the back of the bakery, her b*: 你不是。你從來就不是。
+  海斯湯姆 (worried) *tom's eyes narrow, his jaw set, as if deciding on a course*: 我會去找雷。我會問清楚。
+  林美 (angry) *mei's voice is sharp, her tone final, as she turns to face h*: 你不能去找他。他會傷害你。
+  海斯湯姆 (loving) *tom steps closer, his voice steady, his hand reaching out*: 我願意承受任何傷害，只要他知道真相。
+  林美 (sad) *mei turns away, the letter still clutched in her hand, her b*: 真相不是你想要的。真相會毀掉一切。
+  海斯湯姆 (worried) *tom's voice is calm, but his eyes are filled with worry*: 我會保護你。我會保護我們的孩子。
+  林美 (angry) *mei walks away, her back to tom, her heart heavy*: 你永遠都不會明白。
+  海斯湯姆 (sad) *tom looks at the letter one last time, then walks out of the*: 我會找到答案。我必須。
+  林美 (worried) *mei looks at the letter one last time, then hides it behind*: 我不能讓任何人知道。我不能讓這件事曝光。
+  [Narrator] The letter, signed by an anonymous hand, claims that the boy who was found on the beach nine years ago — the one who was 'b — is not the child of 海斯湯姆. The truth, once uncovered, threatens to unravel the family.
+  >> In Lin's Bakery, Mei Lin confronts Tom Hayes with an anonymous letter that hints at the truth about Leo's origins. As the weight of the secret bears down on her, she must decide whether to protect the family or reveal the truth. Tom, though unsure, vows to find the answers, setting off a chain of un
+  >> changes: secret_learned:tom->mei, thread_opened:tom->mei, mood:mei->tom, thread_opened:mei->tom
+
+  (scene rejected: shot 12: 'none' is not in the cast)
+
+--- Scene 10 [A-plot · The Unraveling of the Hayes Legacy · escalation] Thu 06 Mar 2031 09:30 @ Lantern Café (83s)
+  林美 (worried) *抓著一封折起的信，神情緊張*: 湯姆，我找到那封信了。
+  海斯湯姆 (shocked) *驚訝地站起來，目光緊鎖著她*: 什麼？你怎麼會拿到這封信？
+  林美 (angry) *聲音微微顫抖，握緊信紙*: 我從安娜那裡拿到的，她說這是關於萊歐的真相。
+  海斯湯姆 (sad) *緩緩接過信，神情沉重*: 我……我得好好看看。
+  林美 (loving) *靠近他，眼中含淚*: 湯姆，我不能再隱藏這個秘密了。
+  海斯湯姆 (worried) *輕輕握住她的手*: 你確定嗎？這會改變一切。
+  林美 (angry) *聲音提高，眼淚奪眶而出*: 我已經受不了了，我不能再做這個假象的母親。
+  海斯湯姆 (sad) *堅定地看著她*: 那我們一起面對，不管結果如何。
+  林美 (shocked) *聲音微弱，眼中充滿不安*: 但你會離開我嗎？
+  海斯湯姆 (loving) *輕輕摟住她*: 我永遠不會離開你，即使真相再沉重。
+  林美 (angry) *用力點頭，眼中閃過決心*: 那我們就一起把這秘密揭開吧。
+  海斯湯姆 (sad) *低頭看著信，神情複雜*: 我會找到答案，不管它會帶來什麼。
+  林美 (worried) *輕聲提醒，手緊緊抓住他*: 但你得小心，這不是我們能輕易承受的真相。
+  海斯湯姆 (loving) *溫柔地回視她*: 我會保護你，就像你保護萊歐一樣。
+  林美 (angry) *深吸一口氣，眼神堅定*: 那我們就一起走下去，不管未來如何。
+  >> 在燈籠咖啡館，Mei Lin 碰到了一紙匿名信，內容暗示了萊歐的真實身世。她決定與 Tom Hayes 直面這個秘密，並展開一段危險的旅程。Tom 誓要尋找真相，而 Mei 則必須在保護家庭與揭露真相之間做出抉擇。
+  >> changes: relationship:mei->tom, mood:mei->tom, thread_opened:mei->tom
+  >> CLIFFHANGER
+
+=== Storylines ===
+  [A] The Unraveling of the Hayes Legacy (secret_parentage) — active, beat crisis, 5 scenes
+  [B] The Harbor's Ghosts (business_rivalry) — active, beat escalation, 3 scenes
+  [C] The Festival Fiasco (festival_prep) — active, beat escalation, 2 scenes
+
+LLM: {'calls': 62, 'failures': 0, 'tokens_out': 62542, 'tok_s': 61.0, 'last_tok_s': 16.0}  total 1028s

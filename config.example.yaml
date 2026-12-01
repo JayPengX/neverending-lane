@@ -1,0 +1,49 @@
+# Neverending Lane configuration. Copy to config.yaml (gitignored); scripts\setup.ps1 does this.
+
+llm:
+  # The hub's GPU Arbiter (when the hub starts the show it passes HUB_ARBITER_URL, which wins).
+  # Standalone development: any OpenAI-compatible server, e.g. http://127.0.0.1:11434/v1 (Ollama),
+  # or set SHOW_LLM_ENDPOINT / run scripts\start.ps1 -Standalone <url>.
+  endpoint: "http://127.0.0.1:8600/v1"
+  model: "default"          # the hub's default model (qwen3:8b); naming another model costs a swap
+  ctx: 8192
+  client_name: "neverending-lane"
+  timeout_s: 300
+  max_retries: 2            # schema-validation retries per call
+  max_backoff_s: 60         # how long to wait for a busy/off hub before giving up on one call
+  temperature: 0.8
+  disable_thinking: true    # Qwen3: answer directly (faster, reliable JSON)
+
+tts:
+  engine: "kokoro"          # kokoro | silent  (see BENCHMARKS.md)
+  device: "cpu"             # cpu keeps the GPU free for the LLM
+  models_dir: "data/tts-models"
+
+show:
+  dialogue_language: "zh-TW"     # en | zh-TW (can also be picked in the player before Start)
+  subtitles: "en"                # none | en | zh-TW
+  buffer_min_scenes: 3           # broadcast delay: produced scenes waiting to air
+  buffer_min_seconds: 360
+  episode_target_minutes: 12     # an episode ends on a cliffhanger around this length
+  gap_between_sessions_days: [14, 60]   # sim time that passes off-screen between episodes
+  catch_up_on_start: true
+  scene_lines: [8, 16]
+  comic_every_n: 4               # about one light C-plot scene per N dramatic ones
+  allow_viewer_nudges: true      # "Director's nudge" box in the player
+
+town:
+  name_en: "Lantern Bay"
+  name_zh: "燈灣鎮"
+  population_min: 12
+  population_max: 30
+  content_rating: "PG-13"
+  start_date: "2031-03-01"
+  seed: 20311                    # deterministic sim RNG
+
+server:
+  host: "127.0.0.1"              # the hub's tunnel publishes it as show.<domain>
+  port: 8700
+
+storage:
+  data_dir: "data"               # world DB, event log, scene archive, audio (gitignored)
+  keep_audio_seasons: 3

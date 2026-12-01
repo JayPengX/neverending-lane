@@ -1,0 +1,11 @@
+# Registers Neverending Lane with the Local AI Hub (see local-ai-hub/docs/arbiter-api.md).
+name: neverending-lane
+display_name: "Neverending Lane"
+description: "A never-ending AI soap opera in Lantern Bay (燈灣鎮)."
+start: "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/start.ps1"
+stop:  "http://127.0.0.1:8700/api/shutdown"   # stops the show and does a clean save
+health: "http://127.0.0.1:8700/health"
+local_url: "http://127.0.0.1:8700"
+public_hostname: "show"          # -> show.<domain> through the hub's tunnel
+autostart_with_hub: true          # starts idle when the hub turns On; press Start in the show UI
+requires_arbiter_api: ">=1.0,<2"
