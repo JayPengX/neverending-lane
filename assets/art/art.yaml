@@ -1,0 +1,68 @@
+# Art direction for Lantern Bay. scripts/make_art.py turns this into the images in this folder.
+# Model: Lykon/dreamshaper-8 (Stable Diffusion 1.5 fine-tune, CreativeML OpenRAIL-M).
+style:
+  portrait: >-
+    visual novel character portrait, upper body, semi-realistic digital painting,
+    soft lighting, plain light grey background
+  background: >-
+    visual novel background art, digital painting, highly detailed, cinematic lighting,
+    no people, empty scene, wide shot
+  negative: >-
+    lowres, bad anatomy, bad hands, extra fingers, missing fingers, deformed, disfigured,
+    text, watermark, signature, logo, blurry, jpeg artifacts, cropped head, out of frame,
+    multiple people, nsfw, ugly, duplicate
+
+expressions:
+  neutral: calm neutral expression, closed mouth
+  happy: smiling happily, bright open smile
+  sad: very sad expression, teary eyes, frowning, downturned mouth
+  angry: angry expression, furrowed brows, gritted teeth
+  shocked: shocked gasping expression, mouth wide open, eyes wide open, raised eyebrows
+  crying: crying, tears streaming down the cheeks
+  smug: smug smirk, half-lidded eyes, raised eyebrow
+  loving: tender loving smile, soft eyes, light blush
+  worried: worried anxious expression, raised inner eyebrows
+  embarrassed: embarrassed, blushing cheeks, nervous smile
+
+characters:
+  ahma: elderly Taiwanese grandmother, 71 years old, silver white hair tied in a neat bun, round wire glasses, kind but stern wrinkled face, maroon knitted cardigan over a white blouse, flour dusted apron
+  mei: beautiful Taiwanese woman, 34 years old, long straight black hair, elegant, red silk blouse, small gold necklace
+  kevin: young Taiwanese man, 29 years old, short black hair slightly messy, charming, blue denim jacket over a white t-shirt
+  tom: handsome caucasian man, 36 years old, short light brown hair, rectangular glasses, kind eyes, clean shaven, navy blue shirt under a white doctor's coat
+  ray: rugged caucasian man, 38 years old, messy dark brown hair, short stubble beard, weathered tanned face, grey fisherman's jacket over a dark knit sweater
+  eleanor: elegant caucasian woman, 63 years old, ash blonde bob haircut, pearl earrings, purple tailored blazer, poised politician
+  ana: cheerful Taiwanese woman, 33 years old, brown hair in a high ponytail, bright eyes, orange cardigan over a cream shirt, cafe apron
+  victor: sharp Taiwanese businessman, 45 years old, slicked back black hair, black tailored suit, white shirt, no tie, confident
+  daisy: mysterious young woman, 24 years old, short black hair with teal dyed tips, silver ear piercings, dark teal bartender vest over a black shirt
+  ong: jolly elderly Taiwanese man, 74 years old, bald head with white hair on the sides, round glasses, mustard yellow mandarin collar shirt
+  grace: Taiwanese policewoman, 31 years old, black hair in a tight low bun, navy blue police uniform, serious and professional
+  leo: cute 8 year old boy, mixed caucasian and Taiwanese, messy brown hair, big curious eyes, yellow t-shirt
+
+locations:
+  harbor: small fishing harbor of a Taiwanese seaside town, colorful fishing boats, wooden pier, red paper lanterns strung along the dock, green hills in the distance
+  lighthouse: old white and red lighthouse on a rocky cliff above the sea, wild grass
+  bakery: interior of a cozy old family bakery, wooden shelves full of bread and buns, glass display counter, warm light
+  cafe: interior of a cozy retro diner style cafe with red paper lanterns, wooden counter with stools, booths, big windows
+  bar: interior of a nautical harbor bar, long wooden bar counter, bottles on shelves, ship wheel and ropes as decor, warm dim light
+  clinic: interior of a small clean town clinic, examination room, white and teal walls, window with plants
+  town_hall: interior of a small town hall meeting room, wooden podium, flags, tall windows, rows of chairs
+  temple: colorful traditional Taiwanese temple courtyard, red pillars, ornate curved roof with dragons, stone incense burner, lanterns
+  school: small elementary school classroom, wooden desks, green chalkboard, children's drawings on the walls
+  police: small town police station office, wooden desks, notice board with papers, filing cabinets
+  night_market: Taiwanese night market street, food stalls with colorful signs and awnings, string lights, steam rising
+  beach: quiet sandy beach in a bay, gentle turquoise waves, rocks, palm trees
+  park: town park with a giant old banyan tree with hanging roots, wooden benches, stone path
+  hotel: elegant seaside hotel lobby, marble floor, chandeliers, tall windows overlooking the sea
+  lin_home: living room of an old Taiwanese family house, dark wooden furniture, small family altar, tea set on a table
+  hayes_manor: elegant living room of a wealthy family manor, fireplace, framed portraits, tall bookshelves
+  mei_tom_home: modern cozy family living room, grey sofa, children's toys, family photos on the wall
+  ray_house: small cluttered fisherman's shack interior, fishing nets, coils of rope, small window looking at the sea
+  ana_flat: small bright apartment, plants, fairy lights, couch with cushions, window
+  ong_cottage: simple old cottage interior, low tea table, calligraphy scrolls, wooden furniture
+  grace_flat: minimalist tidy apartment, desk with case files, window with a view of the town
+  guesthouse: seaside guesthouse room, simple wooden bed, window with sea view, wooden floor
+
+extras:
+  title: beautiful small Taiwanese coastal town at dusk, harbor with glowing red lanterns, fishing boats, old lighthouse on the hill, dramatic warm sky, cinematic wide shot, digital painting, masterpiece
+  map: top down illustrated map of a small coastal town, harbor and pier on the east, sandy beach in the south east, lighthouse on a cliff in the north east, green park, red roofed houses, small temple, roads, ocean on the right side, painted game map, no text, no labels
+  silhouette: dark silhouette of a person, upper body, mysterious, plain flat light grey background

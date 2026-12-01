@@ -1,0 +1,289 @@
+{
+ "portraits": {
+  "_silhouette": [
+   "neutral"
+  ],
+  "ahma": [
+   "angry",
+   "crying",
+   "embarrassed",
+   "happy",
+   "loving",
+   "neutral",
+   "sad",
+   "shocked",
+   "smug",
+   "worried"
+  ],
+  "ana": [
+   "angry",
+   "crying",
+   "embarrassed",
+   "happy",
+   "loving",
+   "neutral",
+   "sad",
+   "shocked",
+   "smug",
+   "worried"
+  ],
+  "daisy": [
+   "angry",
+   "crying",
+   "embarrassed",
+   "happy",
+   "loving",
+   "neutral",
+   "sad",
+   "shocked",
+   "smug",
+   "worried"
+  ],
+  "eleanor": [
+   "angry",
+   "crying",
+   "embarrassed",
+   "happy",
+   "loving",
+   "neutral",
+   "sad",
+   "shocked",
+   "smug",
+   "worried"
+  ],
+  "grace": [
+   "angry",
+   "crying",
+   "embarrassed",
+   "happy",
+   "loving",
+   "neutral",
+   "sad",
+   "shocked",
+   "smug",
+   "worried"
+  ],
+  "kevin": [
+   "angry",
+   "crying",
+   "embarrassed",
+   "happy",
+   "loving",
+   "neutral",
+   "sad",
+   "shocked",
+   "smug",
+   "worried"
+  ],
+  "leo": [
+   "angry",
+   "crying",
+   "embarrassed",
+   "happy",
+   "loving",
+   "neutral",
+   "sad",
+   "shocked",
+   "smug",
+   "worried"
+  ],
+  "mei": [
+   "angry",
+   "crying",
+   "embarrassed",
+   "happy",
+   "loving",
+   "neutral",
+   "sad",
+   "shocked",
+   "smug",
+   "worried"
+  ],
+  "ong": [
+   "angry",
+   "crying",
+   "embarrassed",
+   "happy",
+   "loving",
+   "neutral",
+   "sad",
+   "shocked",
+   "smug",
+   "worried"
+  ],
+  "ray": [
+   "angry",
+   "crying",
+   "embarrassed",
+   "happy",
+   "loving",
+   "neutral",
+   "sad",
+   "shocked",
+   "smug",
+   "worried"
+  ],
+  "tom": [
+   "angry",
+   "crying",
+   "embarrassed",
+   "happy",
+   "loving",
+   "neutral",
+   "sad",
+   "shocked",
+   "smug",
+   "worried"
+  ],
+  "victor": [
+   "angry",
+   "crying",
+   "embarrassed",
+   "happy",
+   "loving",
+   "neutral",
+   "sad",
+   "shocked",
+   "smug",
+   "worried"
+  ]
+ },
+ "backgrounds": [
+  "ana_flat_day",
+  "ana_flat_night",
+  "bakery_day",
+  "bakery_night",
+  "bar_day",
+  "bar_night",
+  "beach_day",
+  "beach_night",
+  "cafe_day",
+  "cafe_night",
+  "clinic_day",
+  "clinic_night",
+  "grace_flat_day",
+  "grace_flat_night",
+  "guesthouse_day",
+  "guesthouse_night",
+  "harbor_day",
+  "harbor_night",
+  "hayes_manor_day",
+  "hayes_manor_night",
+  "hotel_day",
+  "hotel_night",
+  "lighthouse_day",
+  "lighthouse_night",
+  "lin_home_day",
+  "lin_home_night",
+  "mei_tom_home_day",
+  "mei_tom_home_night",
+  "night_market_day",
+  "night_market_night",
+  "ong_cottage_day",
+  "ong_cottage_night",
+  "park_day",
+  "park_night",
+  "police_day",
+  "police_night",
+  "ray_house_day",
+  "ray_house_night",
+  "school_day",
+  "school_night",
+  "temple_day",
+  "temple_night",
+  "town_hall_day",
+  "town_hall_night"
+ ],
+ "title": true,
+ "map": true,
+ "map_pins": {
+  "town_hall": [
+   770,
+   168
+  ],
+  "hayes_manor": [
+   880,
+   150
+  ],
+  "police": [
+   905,
+   205
+  ],
+  "hotel": [
+   985,
+   238
+  ],
+  "clinic": [
+   640,
+   232
+  ],
+  "mei_tom_home": [
+   700,
+   222
+  ],
+  "lin_home": [
+   520,
+   222
+  ],
+  "bakery": [
+   560,
+   262
+  ],
+  "grace_flat": [
+   840,
+   240
+  ],
+  "school": [
+   740,
+   290
+  ],
+  "night_market": [
+   470,
+   300
+  ],
+  "cafe": [
+   640,
+   318
+  ],
+  "ana_flat": [
+   660,
+   300
+  ],
+  "bar": [
+   835,
+   300
+  ],
+  "park": [
+   560,
+   405
+  ],
+  "lighthouse": [
+   300,
+   280
+  ],
+  "temple": [
+   285,
+   448
+  ],
+  "ong_cottage": [
+   330,
+   470
+  ],
+  "beach": [
+   800,
+   480
+  ],
+  "harbor": [
+   1090,
+   372
+  ],
+  "guesthouse": [
+   1040,
+   600
+  ],
+  "ray_house": [
+   1160,
+   640
+  ]
+ }
+}

@@ -1,6 +1,6 @@
 [project]
 name = "neverending-lane"
-version = "0.1.0"
+version = "0.2.0"
 description = "A never-ending, AI-generated soap opera set in a small town, running on a local PC."
 readme = "README.md"
 requires-python = ">=3.11"

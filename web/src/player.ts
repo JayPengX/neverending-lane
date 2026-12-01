@@ -1,11 +1,12 @@
-// Plays one scene: cards, close-ups, dialogue box with typewriter text, subtitles,
-// voiced audio in sync, and the dramatic touches (zoom on reveals, sting on cliffhangers).
+// Plays one scene: time cards, close-ups, captions with subtitles, voiced audio in
+// sync, and the dramatic touches (push-in on reveals, sting and fade on cliffhangers).
+import { preloadScene } from "./assets";
 import * as sound from "./sound";
 import { Stage } from "./stage";
 import type { CastMember, LocationInfo, Scene, Shot } from "./types";
 
-export interface DialogueUI {
-  box: HTMLElement; name: HTMLElement; text: HTMLElement; sub: HTMLElement;
+export interface CaptionUI {
+  wrap: HTMLElement; name: HTMLElement; text: HTMLElement; sub: HTMLElement;
   card: HTMLElement; cardText: HTMLElement;
 }
 
@@ -15,13 +16,16 @@ export class Player {
   private timers: number[] = [];
   private audio: HTMLAudioElement | null = null;
   private typing: number | undefined;
+  private token = 0;
   current: Scene | null = null;
   showSubs = true;
   locations: LocationInfo[] = [];
+  onScene: (s: Scene | null) => void = () => {};
 
-  constructor(private stage: Stage, private ui: DialogueUI) {}
+  constructor(private stage: Stage, private ui: CaptionUI) {}
 
   stop(): void {
+    this.token++;
     this.timers.forEach(clearTimeout);
     this.timers = [];
     clearInterval(this.typing);
@@ -30,54 +34,53 @@ export class Player {
     this.current = null;
   }
 
+  hideCaption() { this.ui.wrap.classList.remove("show"); }
+
   /** Play from `offset` seconds into the scene. Resolves when it ends. */
-  play(scene: Scene, offset = 0): Promise<void> {
+  async play(scene: Scene, offset = 0): Promise<void> {
     this.stop();
+    const token = this.token;
+    const t0 = performance.now();
+    await preloadScene(scene);
+    if (token !== this.token) return;
+    offset += (performance.now() - t0) / 1000; // stay in sync with the broadcast
     this.current = scene;
+    this.onScene(scene);
     return new Promise((resolve) => {
       const lang = scene.language;
       const cast: Record<string, CastMember> = Object.fromEntries(scene.cast.map((c) => [c.id, c]));
-      let t = 0;
-      const steps: { at: number; run: (late: number) => void }[] = [];
       const narrated = scene.kind !== "scene";
-      if (narrated) {
-        this.ui.box.hidden = true;
-        this.stage.titleCard(scene.title, "");
-        if (scene.kind === "end") sound.sting();
-      } else if (scene.card) {
+      const steps: { at: number; run: (late: number) => void }[] = [];
+      let t = 0;
+      if (!narrated && scene.card) {
         steps.push({ at: 0, run: () => this.showCard(scene.card!) });
         t = CARD_S;
       }
       steps.push({ at: t, run: () => {
         this.hideCard();
-        if (!narrated) {
-          this.stage.fadeTo(false);
-          if (scene.mode === "map" && scene.location && this.locations.length) {
-            // establishing shot on the town map, then cut to the close-up when people talk
-            this.stage.map(this.locations, scene.cast,
-                           Object.fromEntries(scene.cast.map((c) => [c.id, scene.location!.id])), scene.location.id);
-          } else this.stage.closeup(scene);
-        }
+        this.stage.fadeTo(false);
+        if (narrated) {
+          this.stage.title();
+          if (scene.kind === "end") sound.sting();
+        } else if (scene.mode === "map" && scene.location && this.locations.length) {
+          this.stage.map(this.locations, scene.cast,
+                         Object.fromEntries(scene.cast.map((c) => [c.id, scene.location!.id])), scene.location.id);
+        } else this.stage.closeup(scene);
       } });
-      const lastIdx = scene.shots.length - 1;
+      const last = scene.shots.length - 1;
       scene.shots.forEach((shot, i) => {
         const at = t;
-        steps.push({ at, run: (late) => this.shot(scene, shot, cast, lang, late, i === lastIdx) });
+        steps.push({ at, run: (late) => this.shot(scene, shot, cast, lang, late, i === last) });
         t += shot.duration_s;
       });
       steps.push({ at: t, run: () => {
-        if (scene.cliffhanger && scene.kind === "scene") {
-          this.stage.fadeTo(true);
-        }
+        this.hideCaption();
+        if (scene.cliffhanger && !narrated) this.stage.fadeTo(true);
       } });
-      const end = t + (scene.cliffhanger ? 1.2 : 0.4);
+      const end = t + (scene.cliffhanger ? 1.4 : 0.5);
       for (const s of steps) {
-        if (s.at < offset) {
-          // joined mid-scene: catch up instantly (no typing, no audio for past shots)
-          s.run(offset - s.at);
-          continue;
-        }
-        this.timers.push(window.setTimeout(() => s.run(0), (s.at - offset) * 1000));
+        if (s.at < offset) { s.run(offset - s.at); continue; } // joined mid-scene: catch up silently
+        this.timers.push(window.setTimeout(() => token === this.token && s.run(0), (s.at - offset) * 1000));
       }
       this.timers.push(window.setTimeout(() => { this.stage.setZoom(1); resolve(); }, Math.max(0, (end - offset) * 1000)));
     });
@@ -89,33 +92,31 @@ export class Player {
     const sub = subLang && subLang !== "none" && subLang !== lang ? shot.text[subLang] ?? "" : "";
     const narrated = scene.kind !== "scene";
     if (shot.type === "establish") {
-      this.ui.box.hidden = true;
-      this.stage.focus("", "neutral");
+      this.hideCaption();
+      this.stage.focus(scene.cast, "", "neutral");
       return;
     }
-    if (narrated) {
-      this.stage.titleCard(scene.title, text);
+    if (!narrated && this.stage.mode !== "closeup" && (shot.type === "line" || shot.type === "reaction")) {
+      this.stage.closeup(scene); // establishing shot on the map, then cut to the close-up
     }
     const who = shot.type === "line" ? cast[shot.speaker] : cast[shot.character];
-    if (!narrated && this.stage.mode !== "closeup" && (shot.type === "line" || shot.type === "reaction")) {
-      this.stage.closeup(scene); // map establishing shot -> cut to close-up
+    if (!narrated) {
+      this.stage.focus(scene.cast, shot.type === "line" ? shot.speaker : "", shot.emotion,
+                       shot.type !== "line" ? shot.character : undefined);
     }
-    if (shot.type === "line" || shot.type === "reaction" || shot.type === "action") {
-      this.stage.focus(shot.type === "line" ? shot.speaker : "", shot.emotion, shot.type !== "line" ? shot.character : undefined);
-    }
-    if (shot.emotion === "shocked" && (scene.beat === "climax" || scene.beat === "crisis")) {
-      this.stage.setZoom(1.12);
-      sound.reveal();
-    } else if (!last) this.stage.setZoom(1);
-    if (last && scene.cliffhanger && scene.kind === "scene") {
-      this.stage.setZoom(1.18);
-      sound.sting();
-    }
-    this.ui.box.hidden = narrated && !text;
-    this.ui.box.classList.toggle("narration", shot.type === "narration" || narrated);
-    this.ui.name.textContent = shot.type === "narration" || narrated ? "" : who ? (lang === "zh-TW" ? who.name_zh : who.name_en) : "";
+    const dramatic = scene.beat === "climax" || scene.beat === "crisis";
+    if (shot.emotion === "shocked" && dramatic) { this.stage.setZoom(1.1); sound.reveal(); }
+    else if (!last) this.stage.setZoom(1);
+    if (last && scene.cliffhanger && !narrated) { this.stage.setZoom(1.16); sound.sting(); }
+
+    const isNarration = shot.type === "narration" || narrated;
+    const shown = text || (shot.type !== "line" && shot.action ? shot.action : "");
+    if (!shown) { this.hideCaption(); return; }
+    this.ui.wrap.classList.add("show");
+    this.ui.wrap.classList.toggle("narration", isNarration);
+    this.ui.wrap.classList.toggle("stage-direction", !text);
+    this.ui.name.textContent = isNarration || !who ? "" : lang === "zh-TW" ? who.name_zh : who.name_en;
     this.ui.name.hidden = !this.ui.name.textContent;
-    const shown = text || (shot.action ? `（${shot.action}）` : "");
     this.type(shown, late > 0.2);
     this.ui.sub.textContent = this.showSubs ? sub : "";
     if (shot.audio && late < 0.3) {
@@ -129,23 +130,23 @@ export class Player {
 
   private type(text: string, instant: boolean) {
     clearInterval(this.typing);
-    if (instant || !text) { this.ui.text.textContent = text; return; }
-    let i = 0;
+    if (instant) { this.ui.text.textContent = text; return; }
     const chars = Array.from(text);
-    const step = Math.max(1, Math.round(chars.length / 40));
+    let i = 0;
+    const step = Math.max(1, Math.round(chars.length / 28));
     this.ui.text.textContent = "";
     this.typing = window.setInterval(() => {
       i += step;
       this.ui.text.textContent = chars.slice(0, i).join("");
       if (i >= chars.length) clearInterval(this.typing);
-    }, 28);
+    }, 24);
   }
 
   private showCard(text: string) {
-    this.ui.card.hidden = false;
+    this.hideCaption();
     this.ui.cardText.textContent = text;
-    this.ui.box.hidden = true;
+    this.ui.card.classList.add("show");
   }
 
-  private hideCard() { this.ui.card.hidden = true; }
+  private hideCard() { this.ui.card.classList.remove("show"); }
 }

@@ -113,6 +113,15 @@ async def test_hub_endpoints(tmp_path):
             cast = (await c.get("/api/cast")).json()
             assert len(cast["people"]) == 12 and cast["edges"]
             assert (await c.get("/api/chronicle")).json()["years"]
+            art = (await c.get("/api/art")).json()
+            assert set(art) >= {"portraits", "portrait_urls", "backgrounds", "title", "map", "map_pins", "version"}
+            if art["title"]:
+                r = await c.get("/art/title.webp")
+                assert r.status_code == 200 and r.headers["content-type"] == "image/webp"
+            assert (await c.get("/art/..%2F..%2Fpyproject.toml")).status_code == 404  # no path traversal
+            assert (await c.get("/art/art.yaml")).status_code == 404  # only images/json are served
+            town = (await c.get("/api/town")).json()
+            assert len(town["locations"]) >= 20
             r = await c.post("/api/shutdown")
             assert r.json() == {"ok": True, "saved": True}
             await asyncio.sleep(0.5)

@@ -101,7 +101,12 @@ class Show:
     def hello(self) -> dict:
         offset = time.time() - self.play_started if self.now_playing else 0
         return {"type": "hello", "status": self.status(), "scene": self.now_playing,
-                "offset": round(offset, 2), "broll": self.broll_payload() if self.in_broll else None}
+                "offset": round(offset, 2), "broll": self.broll_payload() if self.in_broll else None,
+                "next_episode": self.next_episode_number()}
+
+    def next_episode_number(self) -> int:
+        row = self.store.db.execute("SELECT MAX(number) FROM episodes").fetchone()
+        return (row[0] or 0) + 1
 
     def status(self) -> dict:
         times = self.metrics["scene_seconds"][-10:]
@@ -376,6 +381,9 @@ class Show:
                     self.now_playing = nxt
                     self.play_started = time.time()
                     self.broadcast({"type": "scene", "scene": nxt, "offset": 0})
+                    upcoming = self.buffer.peek()
+                    if upcoming:  # let players preload art and audio for the next scene
+                        self.broadcast({"type": "prefetch", "scene": upcoming})
                     self._status_changed()
                 else:
                     if not self.in_broll:

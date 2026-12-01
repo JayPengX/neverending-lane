@@ -2,6 +2,19 @@
 
 Versions follow [Semantic Versioning](https://semver.org/). Requires the hub's arbiter API **>=1.0,<2**.
 
+## [0.2.0] - 2026-12-02
+
+### Changed
+- Real illustrated art replaces the procedural drawings: painted character portraits with 10
+  expressions each (consistent faces via face-only inpainting), day/night backgrounds for all
+  22 locations, title art and an aerial town view with location pins (`scripts/make_art.py`,
+  `assets/art/`, Git LFS).
+- Player redesign: cinematic title screen, borderless captions with gold name plates and serif
+  dialogue (Cormorant Garamond, Noto Serif TC, Inter), minimal auto-hiding controls, Ken Burns
+  backgrounds with cross-fades, portrait-card cast pages with a detail drawer, refined
+  episodes, chronicle and director pages.
+- Scenes are preloaded (art + audio) and the next scene is prefetched while one plays.
+
 ## [0.1.0] - 2026-12-01
 
 ### Added
@@ -22,4 +35,4 @@ Versions follow [Semantic Versioning](https://semver.org/). Requires the hub's a
   backgrounds, synthesized stings, archive/rewatch, cast + relationship web + family tree,
   Town Chronicle, Director's notes with spoilers, debug overlay.
 - Hub integration: `hub-app.yaml`, `/health`, `/api/shutdown` (clean save), arbiter headers,
-  standalone mode. Portrait studio (GPU lease) script. Benchmarks, soak test, CI.
+  standalone mode. Benchmarks, soak test, CI.

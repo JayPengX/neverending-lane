@@ -3,3 +3,5 @@
 *.png binary
 *.ogg binary
 *.wav binary
+assets/art/**/*.webp filter=lfs diff=lfs merge=lfs -text
+assets/art/*.webp filter=lfs diff=lfs merge=lfs -text

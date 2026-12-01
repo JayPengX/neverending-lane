@@ -86,11 +86,37 @@ World Sim (rules, lifecycle, lazy catch-up) → Director (storylines, scoring, p
 | `engine/archive` | SQLite event log, snapshots, LLM call log, scene archive, branching |
 | `engine/llm` | the one LLM wrapper (schema, validation, retry, logging, backoff) |
 | `prompts/` | versioned prompt templates |
-| `web/` | TypeScript + PixiJS player (procedural art, no third-party assets) |
+| `web/` | TypeScript + PixiJS player |
+| `assets/art/` | the illustrated art set (portraits with 10 expressions, day/night backgrounds, title, aerial map) |
 
 Design rules: every LLM call goes through `engine/llm/client.py`; prompts live only in
 `prompts/`; the sim RNG is seeded; state changes only through events; Stop is a clean save;
 content is PG-13 by default.
+
+## Art
+
+Everything on screen is painted art in `assets/art/` (committed via Git LFS), generated
+locally from the art direction in [assets/art/art.yaml](assets/art/art.yaml) with
+DreamShaper 8 (Stable Diffusion 1.5) on the GPU:
+
+- one base portrait per character, then each of the 10 expressions repainted on the face only,
+  so every character stays recognisable; backgrounds removed so they sit in scenes like
+  visual-novel sprites,
+- a day and a night version of every location, the title art and an aerial view of the town.
+
+```powershell
+# once: CUDA PyTorch + diffusers in a separate environment (~4 GB)
+uv venv --python 3.12 .venv-studio
+uv pip install --python .venv-studio\Scripts\python.exe torch torchvision --index-url https://download.pytorch.org/whl/cu128
+uv pip install --python .venv-studio\Scripts\python.exe diffusers transformers accelerate safetensors "rembg[cpu]" pillow pyyaml httpx
+
+.venv-studio\Scripts\python scripts\make_art.py                    # anything missing
+.venv-studio\Scripts\python scripts\make_art.py --ids mei --force  # redo one character
+.venv-studio\Scripts\python scripts\make_art.py --only runtime --lease   # new residents (show stopped)
+```
+
+`--lease` asks the hub's arbiter for a GPU lease first (it unloads the LLM), so painting never
+fights the show or chat for VRAM. Never run it during playback.
 
 ## Data and backups
 

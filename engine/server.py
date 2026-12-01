@@ -21,6 +21,9 @@ from .show import Show
 
 log = logging.getLogger("show.server")
 PLAYER_DIR = Path(__file__).parent / "static" / "player"
+ART_DIR = Path(__file__).resolve().parents[1] / "assets" / "art"
+# explicit types: Windows' mimetypes registry often doesn't know .webp
+MEDIA_TYPES = {".webp": "image/webp", ".png": "image/png", ".jpg": "image/jpeg", ".json": "application/json"}
 REQUIRED_ARBITER = (1, 0)
 
 
@@ -138,21 +141,51 @@ def create_app(cfg: ShowConfig, show: Show | None = None, on_exit=None) -> FastA
 
         return storylines_payload(S().store.world)
 
-    @app.get("/api/portraits")
-    async def portraits():
-        """Characters with a generated portrait set (from scripts/portrait_studio.py)."""
-        root = S().cfg.data_dir / "portraits"
-        if not root.exists():
-            return {}
-        return {d.name: sorted(p.stem for p in d.glob("*.png")) for d in root.iterdir() if d.is_dir()}
+    @app.get("/api/art")
+    async def art():
+        """The illustrated art set (assets/art, committed) plus portraits painted at runtime for
+        characters born or arrived later (data/portraits, via scripts/make_art.py)."""
+        import json as _json
 
-    @app.get("/portraits/{cid}/{emotion}.png")
-    async def portrait_png(cid: str, emotion: str):
-        root = (S().cfg.data_dir / "portraits").resolve()
-        p = (root / cid / f"{emotion}.png").resolve()
-        if root not in p.parents or not p.exists():
+        # list straight from disk so freshly painted art shows up at once; the version stamp
+        # (newest file time) busts browser caches when art is regenerated
+        files = list(ART_DIR.glob("portraits/*/*.webp")) + list(ART_DIR.glob("backgrounds/*.webp")) + \
+            list(ART_DIR.glob("*.webp"))
+        m = {
+            "portraits": {},
+            "backgrounds": sorted(f.stem for f in ART_DIR.glob("backgrounds/*.webp")),
+            "title": (ART_DIR / "title.webp").exists(), "map": (ART_DIR / "map.webp").exists(),
+            "map_pins": _json.loads((ART_DIR / "map_pins.json").read_text(encoding="utf-8"))
+            if (ART_DIR / "map_pins.json").exists() else {},
+            "version": int(max((f.stat().st_mtime for f in files), default=0)),
+        }
+        for d in sorted(ART_DIR.glob("portraits/*")):
+            if d.is_dir():
+                m["portraits"][d.name] = sorted(f.stem for f in d.glob("*.webp"))
+        m["portrait_urls"] = {cid: f"/art/portraits/{cid}" for cid in m["portraits"]}
+        runtime = S().cfg.data_dir / "portraits"
+        if runtime.exists():
+            for d in runtime.iterdir():
+                if d.is_dir() and d.name not in m["portraits"]:
+                    m["portraits"][d.name] = sorted(p.stem for p in d.glob("*.webp"))
+                    m["portrait_urls"][d.name] = f"/runtime-portraits/{d.name}"
+        return m
+
+    @app.get("/art/{path:path}")
+    async def art_file(path: str):
+        root = ART_DIR.resolve()
+        p = (root / path).resolve()
+        if root not in p.parents or not p.is_file() or p.suffix not in MEDIA_TYPES:
             raise HTTPException(404)
-        return FileResponse(p, media_type="image/png", headers={"Cache-Control": "public, max-age=86400"})
+        return FileResponse(p, media_type=MEDIA_TYPES[p.suffix], headers={"Cache-Control": "public, max-age=604800"})
+
+    @app.get("/runtime-portraits/{cid}/{name}")
+    async def runtime_portrait(cid: str, name: str):
+        root = (S().cfg.data_dir / "portraits").resolve()
+        p = (root / cid / name).resolve()
+        if root not in p.parents or not p.is_file() or p.suffix not in MEDIA_TYPES:
+            raise HTTPException(404)
+        return FileResponse(p, media_type=MEDIA_TYPES[p.suffix], headers={"Cache-Control": "public, max-age=86400"})
 
     @app.get("/audio/{path:path}")
     async def audio(path: str):
