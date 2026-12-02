@@ -234,7 +234,8 @@ def create_app(cfg: ShowConfig, show: Show | None = None, on_exit=None) -> FastA
             f = (PLAYER_DIR / path).resolve()
             if path and PLAYER_DIR.resolve() in f.parents and f.is_file():
                 return FileResponse(f)
-            return FileResponse(index)
+            # the page itself must never be cached, or browsers keep loading old builds
+            return FileResponse(index, headers={"Cache-Control": "no-cache"})
         return HTMLResponse("<h1>Neverending Lane</h1><p>The web player is not built yet: "
                             "run <code>scripts\\build-web.ps1</code>.</p>", status_code=200)
 

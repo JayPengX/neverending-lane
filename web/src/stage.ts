@@ -53,9 +53,11 @@ export class Stage {
 
   private fit() {
     const s = Math.min(this.app.screen.width / W, this.app.screen.height / H);
-    this.root.scale.set(s * this.zoom);
-    this.root.x = (this.app.screen.width - W * s * this.zoom) / 2;
-    this.root.y = (this.app.screen.height - H * s * this.zoom) / 2 - (this.zoom - 1) * H * s * 0.3;
+    const z = this.zoom;
+    // push in towards face height so a zoom never crops the tops of heads
+    this.root.scale.set(s * z);
+    this.root.x = (this.app.screen.width - W * s) / 2 + (W / 2) * s * (1 - z);
+    this.root.y = (this.app.screen.height - H * s) / 2 + H * 0.3 * s * (1 - z);
   }
 
   private tick(ms: number) {
@@ -139,7 +141,7 @@ export class Stage {
       this.people.addChild(cont);
       const a: Actor = { c: cont, sprite, emotion: "", targetTint: 0xffffff, targetScale: 1 };
       this.actors.set(c.id, a);
-      void this.express(c, a, "neutral", (c.age ?? 30) < 14 ? 0.72 : 0.94);
+      void this.express(c, a, "neutral", (c.age ?? 30) < 14 ? 0.68 : 0.88);
     });
   }
 
@@ -149,7 +151,7 @@ export class Stage {
     const tex = await texture(portraitUrl(c.id, emotion));
     if (!tex || a.emotion !== emotion) return;
     a.sprite.texture = tex;
-    const frac = heightFrac ?? (a.sprite as any).frac ?? 0.94;
+    const frac = heightFrac ?? (a.sprite as any).frac ?? 0.88;
     (a.sprite as any).frac = frac;
     a.sprite.scale.set((H * frac) / tex.height);
   }

@@ -4,8 +4,29 @@ let ctx: AudioContext | null = null;
 let master: GainNode | null = null;
 let ambient: { stop: () => void } | null = null;
 export let volume = 0.8;
+export let muted = false;
+
+/** One shared element for all voice lines: phones only let audio play from an element that
+ * was started inside a tap, so it is "blessed" once on the first tap and then reused. */
+export const voice = new Audio();
+voice.preload = "auto";
+let blessed = false;
+
+function silentWav(): string {
+  const n = 800, buf = new ArrayBuffer(44 + n), v = new DataView(buf);
+  const w = (o: number, s: string) => [...s].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0)));
+  w(0, "RIFF"); v.setUint32(4, 36 + n, true); w(8, "WAVEfmt "); v.setUint32(16, 16, true);
+  v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, 8000, true); v.setUint32(28, 8000, true);
+  v.setUint16(32, 1, true); v.setUint16(34, 8, true); w(36, "data"); v.setUint32(40, n, true);
+  for (let i = 0; i < n; i++) v.setUint8(44 + i, 128);
+  return URL.createObjectURL(new Blob([buf], { type: "audio/wav" }));
+}
 
 export function unlock(): void {
+  if (!blessed) {
+    blessed = true;
+    if (!voice.src) { voice.src = silentWav(); void voice.play().catch(() => { blessed = false; }); }
+  }
   if (!ctx) {
     ctx = new AudioContext();
     master = ctx.createGain();
@@ -18,7 +39,7 @@ export function unlock(): void {
 export function setVolume(v: number): void {
   volume = v;
   if (master) master.gain.value = v;
-  document.querySelectorAll("audio").forEach((a) => ((a as HTMLAudioElement).volume = v));
+  voice.volume = v;
 }
 
 function tone(freq: number, start: number, dur: number, type: OscillatorType = "sawtooth", gain = 0.25) {

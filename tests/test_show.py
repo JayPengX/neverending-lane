@@ -82,20 +82,21 @@ async def test_show_start_produce_stop(tmp_path):
     while not q.empty():
         msgs.append(q.get_nowait())
     assert any(m["type"] in ("scene", "broll", "status") for m in msgs)
+    # subtitles were produced in the other language
+    produced = [s for s in show.buffer._q if s.get("kind") == "scene"]
+    if produced:
+        shot = next(s for s in produced[0]["shots"] if s["type"] == "line")
+        assert "zh-TW" in shot["text"] and "en" in shot["text"]
     await show.stop()
     assert show.state == "idle"
     rows = show.store.db.execute("SELECT status, COUNT(*) FROM scenes GROUP BY status").fetchall()
     statuses = {r[0] for r in rows}
     assert statuses <= {"aired", "unaired", "buffered"}
     eps = show.episodes()
-    assert eps and eps[0]["number"] == 1
-    # subtitles were produced in the other language
-    sc = show.store.db.execute("SELECT script FROM scenes WHERE id LIKE 'e1s%' LIMIT 1").fetchone()
-    if sc:
-        import json
-
-        shot = next(s for s in json.loads(sc[0])["shots"] if s["type"] == "line")
-        assert "zh-TW" in shot["text"] and "en" in shot["text"]
+    if eps:
+        assert eps[0]["number"] == 1
+    else:  # stopped before a story scene aired: the episode number is not used up
+        assert show.next_episode_number() == 1
     show.store.close()
 
 

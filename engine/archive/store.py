@@ -106,6 +106,10 @@ class Store:
         self.db = sqlite3.connect(str(self.path), check_same_thread=False, isolation_level=None)
         self.db.row_factory = sqlite3.Row
         self.db.executescript(SCHEMA)
+        try:  # added in 0.3: episode summaries in both languages
+            self.db.execute("ALTER TABLE episodes ADD COLUMN summary_zh TEXT")
+        except sqlite3.OperationalError:
+            pass
         self.lock = threading.RLock()
         self._in_tx = False
         self.world = World()

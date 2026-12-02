@@ -114,7 +114,8 @@ class Recap(BaseModel):
 class EpisodeMeta(BaseModel):
     title_en: str = Field(max_length=60)
     title_zh: str = Field(max_length=30)
-    summary: str = Field(max_length=900, description="3-5 sentence English summary of the episode")
+    summary: str = Field(max_length=900, description="3-5 sentence summary, entirely in English (names in English too)")
+    summary_zh: str = Field(max_length=500, description="the same summary entirely in Traditional Chinese (Taiwan)")
 
 
 class Reflection(BaseModel):

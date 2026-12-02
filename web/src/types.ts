@@ -39,3 +39,9 @@ export interface Status {
   avg_scene_production_s: number | null; arbiter_version: string | null; jobs: string[];
   last_error: string | null; population: number;
 }
+
+export interface Episode {
+  number: number; season: number; title: { en?: string; "zh-TW"?: string }; summary: string | null; summary_zh: string | null;
+  cliffhanger: string | null; sim_start: string; sim_end: string | null; scenes: number; minutes: number;
+  language: Lang; airing: boolean; still: { location: string; sim_time: string } | null; lead: string[];
+}

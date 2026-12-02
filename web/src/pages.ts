@@ -1,35 +1,12 @@
-// Episodes, Cast (people · relationships · family), Town Chronicle and Director's notes.
+// Cast (people · relationships · family), Town Chronicle and Director's notes.
 import { api } from "./api";
 import { portraitUrl } from "./assets";
 import { icon } from "./icons";
-import type { Lang, Scene } from "./types";
+import type { Lang } from "./types";
 
 const esc = (s: unknown) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]!));
 const title = (en: string, zh: string, sub = "") =>
   `<header class="page-head"><div class="kicker">${esc(zh)}</div><h2>${esc(en)}</h2>${sub ? `<p class="muted">${sub}</p>` : ""}</header>`;
-
-export async function archivePage(el: HTMLElement, onReplay: (scenes: Scene[], title: string) => void) {
-  el.innerHTML = title("Episodes", "劇集", "Every episode, exactly as it aired.") + `<div class="ep-list" id="eps"><p class="muted">Loading…</p></div>`;
-  const eps: any[] = await api("/api/episodes");
-  const list = el.querySelector("#eps")!;
-  const aired = eps.filter((e) => e.scenes > 0);
-  if (!aired.length) { list.innerHTML = `<p class="empty">No episodes yet. Start the show and the first one will appear here.</p>`; return; }
-  list.innerHTML = aired.map((e) => `
-    <article class="ep">
-      <div class="ep-no"><span>S${e.season}</span>${e.number}</div>
-      <div class="ep-body">
-        <h3>${esc(e.title?.en ?? `Episode ${e.number}`)} <span class="zh">${esc(e.title?.["zh-TW"] ?? "")}</span></h3>
-        <p>${esc(e.summary ?? "")}</p>
-        <div class="meta">${esc(e.sim_start?.slice(0, 10))} · ${e.scenes} scenes · ${e.minutes} min</div>
-      </div>
-      <button class="btn ghost" data-ep="${e.number}">${icon("play", 16)}<span>Rewatch</span></button>
-    </article>`).join("");
-  list.querySelectorAll<HTMLButtonElement>("button[data-ep]").forEach((b) => b.addEventListener("click", async () => {
-    const n = Number(b.dataset.ep);
-    const data = await api(`/api/episodes/${n}`);
-    onReplay(data.scenes, `Episode ${n}`);
-  }));
-}
 
 export async function castPage(el: HTMLElement, lang: Lang) {
   el.innerHTML = title("The people of Lantern Bay", "燈灣鎮的人們") + `

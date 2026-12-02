@@ -96,11 +96,20 @@ class Painter:
             print(f"    face at {tuple(round(v, 2) for v in base._face) if base._face else 'not found (default mask)'}",
                   flush=True)
         mask = self.face_mask(base.size, *base._face) if base._face else self.face_mask(base.size)
+        # repaint a square crop around the face only (much less VRAM than the whole portrait)
+        box = mask.getbbox() or (0, 0, base.width, base.height)
+        side = min(base.width, base.height, max(512, (max(box[2] - box[0], box[3] - box[1]) + 96) // 8 * 8))
+        cx, cy = (box[0] + box[2]) // 2, (box[1] + box[3]) // 2
+        x0 = max(0, min(base.width - side, cx - side // 2))
+        y0 = max(0, min(base.height - side, cy - side // 2))
+        crop = (x0, y0, x0 + side, y0 + side)
         g = self.torch.Generator("cuda").manual_seed(seed)
-        out = self.inp(prompt=prompt, negative_prompt=negative, image=base, mask_image=mask,
-                       width=base.width, height=base.height, strength=strength, num_inference_steps=32,
+        out = self.inp(prompt=prompt, negative_prompt=negative, image=base.crop(crop), mask_image=mask.crop(crop),
+                       width=side, height=side, strength=strength, num_inference_steps=32,
                        guidance_scale=7.5, generator=g).images[0]
-        return Image.composite(out, base, mask)
+        full = base.copy()
+        full.paste(out, crop[:2])
+        return Image.composite(full, base, mask)
 
     def gen(self, prompt: str, negative: str, w: int, h: int, seed: int, steps: int = 28, cfg: float = 6.5):
         g = self.torch.Generator("cuda").manual_seed(seed)
@@ -117,7 +126,7 @@ class Painter:
         return self.i2i(prompt=prompt, negative_prompt=negative, image=image, strength=strength,
                         num_inference_steps=steps, guidance_scale=cfg, generator=g).images[0]
 
-    def cutout(self, image):
+    def cutout(self, image, crop: bool = True):
         if self._rembg is None:
             from rembg import new_session
 
@@ -125,8 +134,16 @@ class Painter:
         from rembg import remove
 
         out = remove(image, session=self._rembg, post_process_mask=True)
+        if not crop:
+            return out
         bbox = out.getbbox()
         return out.crop(bbox) if bbox else out
+
+
+def headroom(cut) -> float:
+    """Empty space above the head in an uncropped cut-out, as a fraction of the height."""
+    box = cut.getchannel("A").point(lambda v: 255 if v > 128 else 0).getbbox()
+    return box[1] / cut.height if box else 1.0
 
 
 def save(img, path: Path, quality: int = 88) -> None:
@@ -147,11 +164,19 @@ def portraits(p: Painter, art: dict, ids: list[str] | None, force: bool, out_roo
             continue
         t0 = time.time()
         seed = seed_of("portrait:" + cid)
-        base_prompt = f"{style}, {desc}"
-        base = p.gen(f"{base_prompt}, {art['expressions']['neutral']}", neg, 512, 768, seed)
-        base = p.refine(base, f"{base_prompt}, {art['expressions']['neutral']}", neg, seed, 0.35, size=(640, 960))
+        base_prompt = f"{style}, {desc}, whole head in frame with space above the hair"
+        # re-roll until the whole head fits in the picture (no hair cut off by the top edge)
+        for attempt in range(8):
+            s_ = seed + attempt * 1009
+            draft = p.gen(f"{base_prompt}, {art['expressions']['neutral']}", neg, 512, 768, s_)
+            if headroom(p.cutout(draft, crop=False)) >= 0.025:
+                break
+            print(f"    {cid}: head touches the top (seed {s_}), re-rolling", flush=True)
+        seed = s_
+        base = p.refine(draft, f"{base_prompt}, {art['expressions']['neutral']}", neg, seed, 0.35, size=(640, 960))
+        cut = p.cutout(base)
         save(base, out / "_base.webp", 90)
-        save(p.cutout(base), out / "neutral.webp")
+        save(cut, out / "neutral.webp")
         for emo, words in art["expressions"].items():
             if emo == "neutral":
                 continue
@@ -306,7 +331,7 @@ def main() -> None:
         import httpx
 
         lease = httpx.post("http://127.0.0.1:8600/arbiter/lease", json={
-            "client": "neverending-lane", "vram_mb": 4500, "priority": "background", "max_seconds": 1800,
+            "client": "neverending-lane", "vram_mb": 3500, "priority": "background", "max_seconds": 1800,
             "wait_s": 120}, timeout=180).json()
         if lease.get("status") != "granted":
             sys.exit(f"GPU lease not granted: {lease}")

@@ -88,6 +88,12 @@ class SceneWriter:
         note = brief.director_note
         if brief.intervention:
             note += f" Complication to introduce: {brief.intervention}"
+        first = [w.characters[c] for c in cast if w.characters[c].screen_count == 0]
+        if first:
+            names = ", ".join(c.name_en for c in first)
+            note += (f" First time on the show for {names}: the audience does not know them yet, so let the "
+                     f"dialogue make clear who they are (name, job, how they know the others) naturally, "
+                     f"without speeches.")
         if brief.reveal:
             sec = w.secrets[brief.reveal["secret"]]
             by = w.characters[brief.reveal["by"]].name_en

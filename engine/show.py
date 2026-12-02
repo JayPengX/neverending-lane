@@ -430,12 +430,30 @@ class Show:
                 self.now_playing = None
             for s in self.buffer.clear():
                 self._mark(s, "unaired")
-            await self._finish_episode(timeout=20 if reason == "user" else 8)
+            if self._aired_story_scenes() == 0:
+                self._discard_episode()  # nothing aired: the next Start reuses this number
+            else:
+                await self._finish_episode(timeout=20 if reason == "user" else 8)
             self.state = "idle"
             self.in_broll = False
             self.broadcast({"type": "stopped", "reason": reason})
             self._status_changed("Stopped and saved.")
             return self.status()
+
+    def _aired_story_scenes(self) -> int:
+        if not self.episode:
+            return 0
+        return self.store.db.execute("SELECT COUNT(*) FROM scenes WHERE episode = ? AND status = 'aired' "
+                                     "AND json_extract(script, '$.kind') = 'scene'", (self.episode["number"],)).fetchone()[0]
+
+    def _discard_episode(self) -> None:
+        number = self.episode["number"]
+        with self.store.lock:
+            self.store.db.execute("DELETE FROM scenes WHERE episode = ?", (number,))
+            self.store.db.execute("DELETE FROM episodes WHERE number = ?", (number,))
+        self.store.commit()
+        log.info("episode %s had no aired scenes; discarded", number)
+        self.episode = None
 
     async def _finish_episode(self, timeout: float = 30) -> None:
         if not self.episode:
@@ -447,20 +465,20 @@ class Show:
         scenes = [json.loads(r[0]) for r in rows]
         story = [s for s in scenes if s.get("kind") == "scene"]
         cliff = story[-1]["summary"] if story else ""
-        title_en, title_zh, summary = f"Episode {number}", f"第 {number} 集", " ".join(s["summary"] for s in story)
+        title_en, title_zh, summary, summary_zh = f"Episode {number}", f"第 {number} 集", "", ""
         if story:
             try:
                 meta = await asyncio.wait_for(self.llm.structured("episode_meta", {
                     "scenes": "\n".join(f"- {s['summary']}" for s in story), "cliffhanger": cliff,
                 }, EpisodeMeta, priority="background", purpose="episode_meta", max_tokens=400), timeout)
-                title_en, title_zh, summary = meta.title_en, meta.title_zh, meta.summary
+                title_en, title_zh, summary, summary_zh = meta.title_en, meta.title_zh, meta.summary, meta.summary_zh
             except Exception as exc:
                 log.warning("episode meta failed (%s); using defaults", exc)
         with store.lock:
             store.db.execute("UPDATE episodes SET title = ?, ended_at = ?, sim_end = ?, cliffhanger = ?, "
-                             "summary = ?, recap = ? WHERE number = ?",
+                             "summary = ?, summary_zh = ?, recap = ? WHERE number = ?",
                              (json.dumps({"en": title_en, "zh-TW": title_zh}, ensure_ascii=False),
-                              time.time(), store.world.now, cliff, summary[:4000], None, number))
+                              time.time(), store.world.now, cliff, summary[:4000], summary_zh[:2000], None, number))
         self.episode["title"] = title_en
         store.commit()
         store.snapshot(f"episode {number}")
@@ -472,15 +490,31 @@ class Show:
 
     # ----------------------------------------------------------- archive
     def episodes(self) -> list[dict]:
+        """Every episode with aired scenes (oldest first), with a still for its thumbnail."""
+        from collections import Counter
+
         out = []
-        for r in self.store.db.execute("SELECT * FROM episodes ORDER BY number DESC"):
+        airing = self.episode["number"] if self.episode and self.state != "idle" else None
+        for r in self.store.db.execute("SELECT * FROM episodes ORDER BY number"):
             title = json.loads(r["title"]) if r["title"] else {"en": f"Episode {r['number']}"}
-            n = self.store.db.execute("SELECT COUNT(*), COALESCE(SUM(duration_s),0) FROM scenes WHERE "
-                                      "episode = ? AND status = 'aired'", (r["number"],)).fetchone()
+            scenes = self.episode_scenes(r["number"])
+            if self.now_playing and r["number"] == airing:
+                scenes.append(self.now_playing)
+            story = [x for x in scenes if x.get("kind") == "scene"]
+            if not story and r["number"] != airing:
+                continue
+            speakers = Counter(sh.get("speaker") for x in story for sh in x.get("shots", []) if sh.get("speaker"))
+            places = Counter((x["location"]["id"], x["sim_time"][11:13]) for x in story if x.get("location"))
+            still = None
+            if places:
+                (loc, hour), _ = places.most_common(1)[0]
+                still = {"location": loc, "sim_time": f"2000-01-01T{hour}:00"}
             out.append({"number": r["number"], "season": r["season"], "title": title,
-                        "summary": r["summary"], "cliffhanger": r["cliffhanger"], "sim_start": r["sim_start"],
-                        "sim_end": r["sim_end"], "scenes": n[0], "minutes": round(n[1] / 60, 1),
-                        "language": r["language"]})
+                        "summary": r["summary"], "summary_zh": r["summary_zh"], "cliffhanger": r["cliffhanger"], "sim_start": r["sim_start"],
+                        "sim_end": r["sim_end"], "scenes": len(scenes),
+                        "minutes": round(sum(x.get("duration_s", 0) for x in scenes) / 60, 1),
+                        "language": r["language"], "airing": r["number"] == airing,
+                        "still": still, "lead": [c for c, _ in speakers.most_common(2)]})
         return out
 
     def episode_scenes(self, number: int) -> list[dict]:
